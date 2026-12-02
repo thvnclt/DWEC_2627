@@ -14,19 +14,6 @@
 </head>
 <body>
 
-  <!--
-    PLANTILLA DE LA TAREA 8
-    · Esta vez el formulario lo maquetas tú: aquí solo tienes el primer campo, «nombre», como modelo.
-    · Todos los campos siguen el mismo esquema:
-        <div class="mb-3">                                  ← un div por campo
-          <label for="ID" class="form-label">…</label>      ← for = el id del campo
-          <input … id="ID" name="NOMBRE" class="form-control">
-          <div class="invalid-feedback"></div>              ← aquí escribirá app.js el error
-        </div>
-    · Los id que usa el JavaScript están en el enunciado: respétalos.
-    · Todo lo que va entre [corchetes] es un hueco: sustitúyelo por lo tuyo.
-  -->
-
   <!-- NAVBAR con tu nombre -->
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
@@ -50,12 +37,11 @@
       <div class="col-12 col-lg-7">
         <section class="card shadow-sm">
           <div class="card-body">
-            <form id="inscripcion" action="recibido.html" method="get">
+            <form id="inscripcion" action="recibido.html" method="get" novalidate>
 
               <fieldset class="mb-4">
                 <legend class="fs-5 border-bottom pb-1">Tus datos</legend>
 
-                <!-- EL MODELO: un campo completo, con sus atributos de validación (ejercicio 2) -->
                 <div class="mb-3">
                   <label for="nombre" class="form-label">Nombre y apellidos *</label>
                   <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name"
@@ -73,6 +59,16 @@
                       <div class="invalid-feedback"></div>
                     </div>
                   </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                      <label for="email2" class="form-label">Repite el correo *</label>
+                      <input type="email" id="email2" class="form-control" autocomplete="email"
+                             required title="Repite exactamente el mismo correo.">
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                </div>
 
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
