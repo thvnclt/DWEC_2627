@@ -1,58 +1,57 @@
 # Tarea 8 · Formulario de inscripción
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Theo Van Celst · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 8.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema08`.
-> 2. Esta vez el formulario lo maquetas tú: `index.html` solo trae el primer campo, «nombre», como modelo. Los `id` que usa el JavaScript están en el enunciado.
-> 3. `js/app.js` trae `mostrarError()` hecha y el resto con `TODO`; `js/recibido.js`, la lectura de un dato como modelo.
-> 4. Flechas en los callbacks y, dentro de ellos, `e.target` en vez de `this`. Nada de `alert()`.
-> 5. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 6. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probar el formulario con la consola abierta (F12).]
+Formulario de inscripción a las Jornadas de Desarrollo Web 2026. Abre `index.html` con **Go Live** y pulsa **F12** para ver la consola.
 
 ## Capturas
 
 ### a) La página recién cargada
 
-<img src="capturas/a-pagina.png" alt="El formulario vacío con mi nombre en la navbar" width="600">
+<img src="capturas/a-pagina.png" alt="Formulario vacío con Theo Van Celst en la barra superior" width="600">
 
-[Tu nombre y el formulario completo, con sus dos fieldset.]
+La barra muestra el nombre del autor y el formulario vacío tiene dos grupos, «Tus datos» y «Tu inscripción».
 
 ### b) Ejercicio 2: el mensaje del navegador
 
-<img src="capturas/b-ej2-navegador.png" alt="El mensaje del navegador sobre un campo" width="600">
+<img src="capturas/b-ej2-navegador.png" alt="Burbuja nativa de Brave con el mensaje Completa este campo" width="600">
 
-[Qué campo falla y qué dice el navegador. Qué pasó al quitar un required desde F12 y por qué hay que validar también en el servidor.]
+Con «Nombre y apellidos» vacío, Brave mostró «Completa este campo». Al quitar `required` del DOM, el navegador permitió el envío con `nombre=`. El servidor debe comprobar ese dato.
 
 ### c) Ejercicio 3: lo que llega por GET
 
-<img src="capturas/c-ej3-recibido.png" alt="recibido.html con los datos en la URL y en una tabla" width="600">
+<img src="capturas/c-ej3-recibido.png" alt="Página de inscripción recibida con los parámetros en la URL y en una tabla" width="600">
 
-[Con la barra de direcciones a la vista. Qué viaja en la URL, qué campo no llega y por qué nunca mandarías una contraseña por GET.]
+Los datos llegan en la URL por GET y `URLSearchParams` permite mostrarlos en la tabla. «Repite el correo» queda fuera porque carece de `name`. Una contraseña en la URL podría quedar en el historial o en los registros.
 
 ### d) Ejercicio 4: los errores, junto a cada campo
 
-![Los errores debajo de cada campo](capturas/d-ej4-errores.png)
+<img src="capturas/d-ej4-errores.png" alt="Mensajes de validación debajo de los campos incorrectos" width="600">
 
-[Al menos cuatro errores distintos y de dónde sale cada mensaje.]
+- Nombre vacío → mensaje de campo obligatorio (`valueMissing`).
+- Correo «test» → formato inválido (`typeMismatch`).
+- Teléfono «123» → se requieren 9 cifras (`patternMismatch` y `title`).
+- Fecha de 1930 → anterior al mínimo (`rangeUnderflow` y `title`).
 
 ### e) Ejercicios 5 y 6: eventos y resumen
 
-<img src="capturas/e-ej5-ej6.png" alt="El contador, el nivel, los correos que no coinciden y el resumen" width="600">
+<img src="capturas/e-ej5-ej6.png" alt="Contador en 44, nivel en 8, correos distintos y resumen con nueve datos" width="600">
 
-[El contador y el nivel después de escribir, el error de los correos y el resumen de FormData.]
+El contador marca 44 de 200 y el nivel, 8 de 10. Los correos distintos muestran un aviso y `FormData` lista nueve datos sin enviar el formulario.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué ganas validando con JavaScript en vez de dejarlo al navegador? ¿Por qué ni una ni otra bastan sin validar también en el servidor? ¿Qué pasa con `this` si el manejador del submit es una flecha?]
+JavaScript muestra los errores junto a cada campo.  
+También comprueba si coinciden los correos.  
+Los eventos actualizan el contador y el nivel al instante.  
+La validación del navegador se puede modificar y el servidor debe volver a comprobar los datos.  
+Una función flecha hereda `this` de su contexto. En `submit` uso `e.target` para acceder al formulario.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- [MDN · Validación de formularios HTML y Constraint Validation API](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation)
+- [MDN · FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+Me ayude de la ia por algunos ejercicio que tenio fallo. Tambien por hacer las capturas y las pruebas del formulario.
