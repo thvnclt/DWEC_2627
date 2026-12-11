@@ -150,11 +150,18 @@ function actualizarTotal() {
   document.querySelector("#totalIdeas").textContent = `${hechas} de ${ideas.children.length}`;
 }
 
-// TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
-//       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
-//       Ojo: sin addEventListener. De los clics ya se encarga la lista.
 function crearIdea(texto) {
-
+  const li = document.createElement("li");
+  li.classList.add("list-group-item", "d-flex", "align-items-center", "gap-2");
+  const span = document.createElement("span");
+  span.classList.add("flex-grow-1");
+  span.textContent = texto;
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.classList.add("btn-close");
+  boton.setAttribute("aria-label", "Borrar");
+  li.append(span, boton);
+  ideas.append(li);
 }
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
