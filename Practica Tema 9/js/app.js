@@ -28,7 +28,9 @@ const btnPropiedad = document.querySelector("#btnPropiedad");
 btnPropiedad.onclick = () => anotar1("propiedad onclick", "primer manejador");
 btnPropiedad.onclick = () => anotar1("propiedad onclick", "segundo manejador");
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+const btnListener = document.querySelector("#btnListener");
+btnListener.addEventListener("click", () => anotar1("addEventListener", "primer manejador"));
+btnListener.addEventListener("click", () => anotar1("addEventListener", "segundo manejador"));
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
 //       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
