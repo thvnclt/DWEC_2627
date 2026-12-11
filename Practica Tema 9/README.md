@@ -1,6 +1,6 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Theo Van Celst · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
 > **Plantilla de la tarea 9.** Cómo usarla:
 >
@@ -20,40 +20,45 @@
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+Inicio: Se ven las seis tarjetas y mi nombre en la barra superior.
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+Eventos y teclado: El registro muestra los cuatro botones y la tecla Mayús+A.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
 <img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+Propagación e ideas: El clic se detiene en la caja del medio y la idea nueva aparece tachada.
 
 ### d) Ejercicio 5: expresiones regulares
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+Expresiones regulares: Se marcan los campos válidos e inválidos y se ocultan tres teléfonos.
 
 ### e) Ejercicio 6: preferencias en cookies
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+Cookies: El saludo y el tema oscuro se mantienen al recargar.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
+El burbujeo hace que los clics de cada idea lleguen al manejador de la lista.
+Así puedo tachar o borrar ideas nuevas con el mismo manejador.
+Una expresión regular comprueba si un dato tiene el formato esperado.
+El servidor también debe validarlo porque la comprobación del navegador se puede saltar.
+En una cookie guardaría una preferencia como el tema claro u oscuro.
+Nunca guardaría una contraseña en una cookie.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+http://127.0.0.1:5500/Practica%20Tema%209/index.html
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+Si he usado IA para ayudarme por cada parte que no funciona y resolver algunas parte.
