@@ -271,13 +271,18 @@ function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
 }
 
-// TODO: lee las cookies "nombre" y "tema" y:
-//       · aplica el tema (si no hay cookie, el claro) y marca su botón: #temaClaro o #temaOscuro (checked);
-//       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
-//       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
-//       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
 function mostrarPreferencias() {
-
+  const nombre = leerCookie("nombre");
+  const tema = leerCookie("tema") === "oscuro" ? "oscuro" : "claro";
+  aplicarTema(tema);
+  document.querySelector("#temaClaro").checked = tema === "claro";
+  document.querySelector("#temaOscuro").checked = tema === "oscuro";
+  nombre6.value = nombre ?? "";
+  document.querySelector("#saludo").textContent = nombre
+    ? `Hola, ${nombre}. Tu tema es el ${tema}.`
+    : "No hay preferencias guardadas.";
+  document.querySelector("#verCookies").textContent = document.cookie || "(vacío)";
+  console.log("Ejercicio 6 · Preferencias aplicadas:", tema);
 }
 
 // TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
