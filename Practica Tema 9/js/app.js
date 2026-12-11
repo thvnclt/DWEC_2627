@@ -227,11 +227,15 @@ comprobador.addEventListener("input", (e) => {
 
 comprobador.addEventListener("submit", (e) => e.preventDefault());
 
-// TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
-//       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
-//       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
-//       · el total en #aviso5: «Teléfonos ocultados: 3.».
-//       Después prueba a quitar la g: ¿qué cambia?
+document.querySelector("#ocultar").addEventListener("click", () => {
+  const texto = document.querySelector("#texto5").value;
+  const telefono = /[6789][0-9]{8}/g;
+  const coincidencias = texto.match(telefono);
+  const total = coincidencias === null ? 0 : coincidencias.length;
+  document.querySelector("#resultado5").textContent = texto.replace(telefono, "*********");
+  document.querySelector("#aviso5").textContent = `Teléfonos ocultados: ${total}.`;
+  console.log("Ejercicio 5 · Teléfonos ocultados:", total);
+});
 
 
 // ============================================================
