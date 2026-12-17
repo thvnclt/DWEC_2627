@@ -1,25 +1,18 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Théo Van Celst
   Cafetería con patrones.
 
   app.js es el CONTROLADOR: escucha a la página y le pide cosas al modelo (el pedido).
   No pinta nada: la vista se entera sola de los cambios, porque está suscrita al pedido.
-
-  Cómo usar esta plantilla:
-  · Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
-  · Ábrela con Live Server: con doble clic (file://) los módulos no cargan.
-  · Hasta que hagas el ejercicio 1, la consola dice «Pedido is not defined»: es lo primero que arreglas.
 */
 
 // ============================================================
 // Ejercicio 1 · Módulos: lo que usa el controlador
 // ============================================================
 
-// TODO: en index.html, cambia el <script> por un módulo: type="module" (y quita defer).
-// TODO: importa aquí lo que usa este archivo, una línea por módulo. Quita las // y ya está:
-// import { crearBebida, anadirExtra } from "./bebidas.js";
-// import { Pedido } from "./pedido.js";
-// import { pintarPedido, pintarContador, anotar } from "./vista.js";
+import { crearBebida, anadirExtra } from "./bebidas.js";
+import { Pedido } from "./pedido.js";
+import { pintarPedido, pintarContador, anotar } from "./vista.js";
 
 console.log("app.js cargado como módulo");
 
