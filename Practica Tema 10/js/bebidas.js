@@ -61,7 +61,8 @@ export function crearBebida(tipo) {
       return new Te();
     case "chocolate":
       return new Chocolate();
-    // TODO (ejercicio 2): case "especial": que devuelva tu bebida especial, como los de arriba.
+    case "especial":
+      return new Especial();
     default:
       console.error(`crearBebida: no tenemos «${tipo}» en la carta`);
       return null;
