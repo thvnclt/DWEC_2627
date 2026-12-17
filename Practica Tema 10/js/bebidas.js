@@ -1,10 +1,9 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Théo Van Celst
   bebidas.js: la FACTORÍA y los DECORADORES (parte del modelo).
 
   Las clases no se exportan: fuera de este módulo nadie hace new Cafe().
   Quien quiera una bebida se la pide a la fábrica, crearBebida("cafe").
-  Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
 */
 
 // ============================================================
@@ -41,10 +40,15 @@ class Chocolate {
   }
 }
 
-// TODO (ejercicio 2): tu bebida especial. Copia la clase Cafe y cámbiale tres cosas:
-//   · el nombre de la clase: Especial;
-//   · this.nombre: "Especial [tu nombre]", por ejemplo "Especial Lucía";
-//   · el precio: 1 € más 0,10 € por cada letra de tu primer nombre. Lucía tiene 5 letras: return 1.5;
+class Especial {
+  constructor() {
+    this.nombre = "Especial Théo";
+  }
+
+  precio() {
+    return 1.4;
+  }
+}
 
 
 // La Factoría: recibe el tipo como texto (el value de la carta) y devuelve la bebida.
