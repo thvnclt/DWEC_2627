@@ -28,9 +28,7 @@ const pedido = Pedido.obtener();
 // Ejercicio 3 · Los observadores: las partes de la vista que se actualizan solas
 // ============================================================
 
-// TODO: suscribe al pedido las tres funciones de la vista, una por línea:
-//       pedido.suscribir(pintarPedido);   y lo mismo con pintarContador y con anotar.
-//       Ojo: se pasa la función, sin paréntesis.
+pedido.suscribir(pintarPedido);
 // TODO: suscribe también tu observador firmar (y añádelo al import de vista.js de arriba).
 
 
