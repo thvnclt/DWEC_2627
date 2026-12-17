@@ -36,8 +36,7 @@ export class Pedido {
   }
 
   notificar() {
-    // TODO: llama a cada observador pasándole el pedido. Con forEach y una flecha:
-    //       this.observadores.forEach((observador) => observador(this));
+    this.observadores.forEach((observador) => observador(this));
   }
 
 
