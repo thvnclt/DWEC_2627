@@ -115,7 +115,6 @@ export function conCaramelo(bebida) {
 
 // Aplica el decorador de un extra por su nombre (el value de la casilla de la carta)
 export function anadirExtra(bebida, extra) {
-  // TODO (ejercicio 2): añade tu extra al objeto, como los otros tres: canela: conCanela
-  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata };
+  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata, caramelo: conCaramelo };
   return DECORADORES[extra](bebida);
 }
