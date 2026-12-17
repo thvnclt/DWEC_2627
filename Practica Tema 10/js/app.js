@@ -29,6 +29,7 @@ const pedido = Pedido.obtener();
 // ============================================================
 
 pedido.suscribir(pintarPedido);
+pedido.suscribir(pintarContador);
 // TODO: suscribe también tu observador firmar (y añádelo al import de vista.js de arriba).
 
 
